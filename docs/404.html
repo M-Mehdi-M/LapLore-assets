@@ -7,15 +7,48 @@
 <meta name="color-scheme" content="light dark">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
-<link rel="icon" href="/LapLore-assets/icon.png" type="image/png">
-<link rel="stylesheet" href="/LapLore-assets/styles.css">
-</head><body>
+<link rel="icon" href="/LapLore-assets/assets/logo.png" type="image/png">
+<link rel="stylesheet" href="/LapLore-assets/assets/site.css">
+<script>
+ // Older releases already point at the first public site. Only route exact, known paths.
+ (function () {
+   const root = '/LapLore-assets/';
+   const path = location.pathname;
+   if (!path.startsWith(root)) return;
+   const targets = {
+  "privacy/": "index.html",
+  "delete-account/": "account_deletion.html",
+  "support/": "support.html",
+  "terms/": "terms.html",
+  "community-rules/": "community_rules.html",
+  "licenses/": "licenses.html",
+  "docs/privacy/": "index.html",
+  "docs/delete-account/": "account_deletion.html",
+  "docs/support/": "support.html",
+  "docs/terms/": "terms.html",
+  "docs/community-rules/": "community_rules.html",
+  "docs/licenses/": "licenses.html",
+  "docs/": "home.html",
+  "docs/index.html": "index.html",
+  "docs/account_deletion.html": "account_deletion.html",
+  "docs/home.html": "home.html",
+  "docs/support.html": "support.html",
+  "docs/terms.html": "terms.html",
+  "docs/community_rules.html": "community_rules.html",
+  "docs/licenses.html": "licenses.html"
+};
+   let key = path.slice(root.length);
+   if (key.endsWith('/index.html') && key !== 'docs/index.html') key = key.slice(0, -10);
+   if (!key.includes('.') && !key.endsWith('/')) key += '/';
+   if (Object.prototype.hasOwnProperty.call(targets, key)) location.replace(root + targets[key]);
+ })();
+ </script></head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap bar">
-<a class="brand" href="/LapLore-assets/" aria-label="LapLore home"><img width="36" height="36" src="/LapLore-assets/icon.png" alt="">LapLore</a>
-<nav aria-label="Main"><a href="/LapLore-assets/privacy/">Privacy</a><a href="/LapLore-assets/support/">Support</a></nav></div></header>
-<main class="wrap missing" id="main"><p class="label">Error 404</p><h1>Page not found</h1><p>Check the address or choose a destination below.</p><div class="actions"><a class="button" href="/LapLore-assets/">LapLore home <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a class="button secondary" href="/LapLore-assets/support/">Support</a></div></main>
+<a class="brand" href="/LapLore-assets/home.html" aria-label="LapLore home"><img width="36" height="36" src="/LapLore-assets/assets/logo.png" alt="">LapLore</a>
+<nav aria-label="Main"><a href="/LapLore-assets/index.html">Privacy</a><a href="/LapLore-assets/account_deletion.html">Delete account</a></nav></div></header>
+<main class="wrap missing" id="main"><p class="label">Error 404</p><h1>Page not found</h1><p>Check the address or choose a destination below.</p><div class="actions"><a class="button" href="/LapLore-assets/home.html">LapLore home <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a class="button secondary" href="/LapLore-assets/support.html">Support</a></div></main>
 <footer><div class="wrap foot"><div><strong>LapLore</strong> by Zagros Byte</div><nav aria-label="Help and policies">
-<a href="/LapLore-assets/support/">Support</a><a href="/LapLore-assets/privacy/">Privacy policy</a><a href="/LapLore-assets/delete-account/">Delete account</a><a href="/LapLore-assets/terms/">Terms</a><a href="/LapLore-assets/community-rules/">Community rules</a><a href="/LapLore-assets/licenses/">Licenses</a>
+<a href="/LapLore-assets/support.html">Support</a><a href="/LapLore-assets/index.html">Privacy policy</a><a href="/LapLore-assets/account_deletion.html">Delete account</a><a href="/LapLore-assets/terms.html">Terms</a><a href="/LapLore-assets/community_rules.html">Community rules</a><a href="/LapLore-assets/licenses.html">Licenses</a>
 </nav></div></footer>
 </body></html>
